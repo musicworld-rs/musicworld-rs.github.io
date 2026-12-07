@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>musicworld-rs — Music World preserved in Rust</title>
+  <meta name="description" content="Clean-room Rust reimplementation of Music World (2007, Com2uS / LG GS290). Play in your browser via WebAssembly, install the Android APK, or build for desktop with your own MusicWorld.pxo.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/favicon.png" alt="" width="30" height="30">
+        <span>musicworld-rs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-play" href="play/">Play</a>
+        <a href="#platforms">Downloads</a>
+        <a class="nav-hide-sm" href="#how-it-works">How It Works</a>
+        <a class="nav-hide-sm" href="#preservation">Preservation</a>
+        <a href="https://github.com/musicworld-rs" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Music World, preserved in Rust</h1>
+          <p class="hero-lead">
+            A clean-room, 1:1 reimplementation of the 2007 Com2uS rhythm game originally bundled on the LG GS290 Cookie Fresh. Supply your own <code>MusicWorld.pxo</code> binary and play directly in your browser, on Android, or on desktop.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-play-btn" class="btn btn-primary" href="play/">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Play in Browser</span>
+            </a>
+            <a id="hero-apk-btn" class="btn btn-secondary" href="https://github.com/musicworld-rs/android/releases/latest">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span id="hero-apk-label">Download Android APK (v0.1.1)</span>
+            </a>
+          </div>
+          <div class="hero-meta tabular">
+            <span><strong>Zero</strong> copyrighted assets bundled</span>
+            <span><strong>Client-side</strong> WebAssembly</span>
+            <span><strong>Apache-2.0</strong> open source</span>
+          </div>
+        </div>
+
+        <div class="device-stage">
+          <div class="handheld-frame">
+            <div class="handheld-earpiece" aria-hidden="true"></div>
+            <div class="handheld-screen">
+              <img class="handheld-logo" src="assets/logo.png" alt="music world RS emblem" width="176" height="176">
+              <div class="handheld-caption">
+                <strong>Ready for your PXO4 file</strong>
+                <span>240×400 RGB565 · 20 Hz</span>
+                <a class="handheld-cta" href="play/">Open Web Player</a>
+              </div>
+            </div>
+            <div class="handheld-chin tabular">
+              <span>PXO4 clean-room</span>
+              <span>4 KB save</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Run it anywhere</h2>
+          <p>Every target shares the same <code>mw-core</code> engine and reads the same 4,096-byte <code>MusicWorld.txt</code> save format.</p>
+        </div>
+
+        <div class="platform-list">
+          <div class="platform-row">
+            <div class="platform-name">
+              <div class="platform-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <h3>Web Browser</h3>
+                <span class="platform-sub">Desktop, iOS &amp; Android</span>
+              </div>
+            </div>
+            <div class="platform-body">
+              <p>Compiled from <code>mw-web</code> to WebAssembly with WebAudio MIDI synthesis and pixel-crisp canvas rendering. Drop your <code>MusicWorld.pxo</code> locally — nothing is ever uploaded.</p>
+              <div class="platform-detail">
+                <span>Supports touch, mouse, keyboard DJ lanes, and <code>MusicWorld.txt</code> import/export.</span>
+              </div>
+            </div>
+            <div class="platform-action">
+              <a class="btn btn-primary" href="play/">Launch Web Player</a>
+              <span class="action-note">No install required</span>
+            </div>
+          </div>
+
+          <div class="platform-row">
+            <div class="platform-name">
+              <div class="platform-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              </div>
+              <div>
+                <h3>Android App</h3>
+                <span class="platform-sub" id="apk-version-meta">v0.1.1 · 3.35 MB</span>
+              </div>
+            </div>
+            <div class="platform-body">
+              <p>Native Jetpack Compose wrapper with a Rust JNI engine, AudioTrack mixer, and full support for <code>arm64-v8a</code>, <code>armeabi-v7a</code>, and <code>x86_64</code>. Requires Android 8.0 (API 26) or newer.</p>
+              <div class="platform-detail">
+                <span class="code-chip" title="SHA-256 checksum">
+                  <span>SHA-256:</span>
+                  <code id="apk-sha256">019cdbe8547ce5743feb9e0fbe8ab44d9a2dec04ca29ab243b08671dc06e4cdf</code>
+                </span>
+                <button class="copy-btn" type="button" data-copy-target="apk-sha256">Copy hash</button>
+              </div>
+            </div>
+            <div class="platform-action">
+              <a id="row-apk-btn" class="btn btn-secondary" href="https://github.com/musicworld-rs/android/releases/download/v0.1.1/musicworld-android-v0.1.1.apk">Download APK</a>
+              <a class="action-note" id="row-release-notes" href="https://github.com/musicworld-rs/android/releases/tag/v0.1.1" rel="noopener noreferrer">Release notes</a>
+            </div>
+          </div>
+
+          <div class="platform-row">
+            <div class="platform-name">
+              <div class="platform-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+              </div>
+              <div>
+                <h3>Desktop</h3>
+                <span class="platform-sub">Windows, macOS &amp; Linux</span>
+              </div>
+            </div>
+            <div class="platform-body">
+              <p>Native desktop binary from <code>musicworld-rs/core</code> supporting compressed or uncompressed PXO files, optional SoundFont MIDI, and FLAC soundtrack overrides.</p>
+              <div class="platform-detail">
+                <span class="code-chip"><code id="desktop-cmd">cargo run --release -p mw-app -- --pxo MusicWorld.pxo</code></span>
+                <button class="copy-btn" type="button" data-copy-target="desktop-cmd">Copy command</button>
+              </div>
+            </div>
+            <div class="platform-action">
+              <a class="btn btn-secondary" href="https://github.com/musicworld-rs/core" rel="noopener noreferrer">View Core Repo</a>
+              <span class="action-note">Rust 1.80+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Bring your own PXO</h2>
+          <p><code>musicworld-rs</code> contains only original Rust source code. All sprites, charts, and audio are decoded at runtime from your own game file.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3>Supply your binary</h3>
+            <p>Provide your legitimately obtained <code>MusicWorld.pxo</code> (paged/compressed or uncompressed <code>PXO4</code>). Both formats are detected and unpacked automatically.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3>Add a SoundFont for MIDI</h3>
+            <p>WAV sound effects work out of the box from the PXO. Optionally pair an <code>.sf2</code> SoundFont (such as the LG GS290 SoundFont) to synthesize the full MIDI soundtrack.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3>Keep saves portable</h3>
+            <p>Progress is stored in the original 4,096-byte <code>MusicWorld.txt</code> format, so saves move cleanly between the web player, Android, desktop, and original hardware.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="preservation" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Preservation &amp; credits</h2>
+          <p>Built to keep a touch-era mobile rhythm game playable long after LG's PXE runtime disappeared.</p>
+        </div>
+
+        <div class="editorial-grid">
+          <div class="prose">
+            <p>
+              <strong>Music World</strong> was released in 2007 by Com2uS for LG's proprietary PXE mobile platform (notably pre-installed on the LG GS290 Cookie Fresh). Because PXE binaries target a closed ARM9 environment with custom display, input, and audio syscalls, the game could only run on aging hardware or low-level emulators.
+            </p>
+            <p>
+              <code>musicworld-rs</code> maps the binary's state machine, physics, note charts, four world bosses, RGB565 software renderer, and save layout directly into portable Rust — zero emulator overhead, running natively on modern phones, desktops, and web browsers.
+            </p>
+            <ul class="credits-list">
+              <li><strong>Original game:</strong> Music World (2007), Com2uS / LG Electronics</li>
+              <li><strong>PXO4 &amp; PXE research:</strong> <a href="https://github.com/buu342" rel="noopener noreferrer">Buu342</a> and William B. Santos</li>
+              <li><strong>Rust engine &amp; frontends:</strong> <a href="https://github.com/musicworld-rs" rel="noopener noreferrer">musicworld-rs contributors</a> (Apache-2.0)</li>
+            </ul>
+          </div>
+
+          <aside class="spec-panel" aria-label="Engine technical specifications">
+            <h3>Engine parity</h3>
+            <dl class="spec-list tabular">
+              <div class="spec-row">
+                <dt>Framebuffer</dt>
+                <dd>240 × 400 RGB565</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Game modes</dt>
+                <dd>Story, Free Play, DJ, Crazy</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Songs &amp; bosses</dt>
+                <dd>10 tracks · 4 bosses</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Logic cadence</dt>
+                <dd>20 Hz (50 ms tick)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Save binary</dt>
+                <dd>4,096 B (<code>MusicWorld.txt</code>)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>License</dt>
+                <dd>Apache-2.0</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Not affiliated with or endorsed by Com2uS or LG Electronics. No copyrighted game assets are distributed here.</p>
+      <div class="footer-links">
+        <a href="play/">Web Player</a>
+        <a href="https://github.com/musicworld-rs/core" rel="noopener noreferrer">Core</a>
+        <a href="https://github.com/musicworld-rs/android" rel="noopener noreferrer">Android</a>
+        <a href="https://github.com/musicworld-rs/core/issues" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/home.js"></script>
+</body>
+</html>

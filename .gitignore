@@ -1,0 +1,20 @@
+# Built by GitHub Actions during Pages deployment (and locally via wasm-bindgen)
+play/pkg/
+
+# Never allow copyrighted game/audio assets in git
+*.pxo
+*.PXO
+*.sf2
+*.SF2
+*.flac
+*.wav
+*.mid
+*.midi
+*.mp3
+MusicWorld.txt
+
+# Local working material
+.impeccable/
+node_modules/
+.DS_Store
+Thumbs.db

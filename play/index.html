@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Player — musicworld-rs</title>
+  <meta name="description" content="Play Music World (2007) directly in your browser via WebAssembly with your own MusicWorld.pxo binary and optional .sf2 SoundFont.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to player</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/favicon.png" alt="" width="30" height="30">
+        <span>musicworld-rs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="https://github.com/musicworld-rs/android/releases/latest" rel="noopener noreferrer">Android</a>
+        <a href="https://github.com/musicworld-rs/core" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="play-main">
+    <div class="container play-layout">
+      <section class="player-stage" aria-label="Game viewport">
+        <div class="player-bezel">
+          <div class="player-viewport">
+            <canvas id="game-canvas" width="240" height="400" aria-label="Music World game screen"></canvas>
+
+            <div id="drop-overlay" class="drop-overlay">
+              <div class="drop-box">
+                <img class="drop-logo" src="../assets/logo.png" alt="" width="68" height="68">
+                <h1>Load your game files</h1>
+                <p>Drop <code>MusicWorld.pxo</code> (and an optional <code>.sf2</code> SoundFont) here. Files stay on your device.</p>
+
+                <div class="drop-actions">
+                  <button id="btn-resume-cached" class="btn btn-primary" type="button" hidden>Resume cached PXO</button>
+                  <button id="btn-pick-pxo" class="btn btn-primary" type="button">Choose MusicWorld.pxo</button>
+                  <button id="btn-pick-sf2" class="btn btn-dark-secondary" type="button">Add optional .sf2 SoundFont</button>
+                </div>
+
+                <label class="cache-check">
+                  <input id="chk-remember" type="checkbox" checked>
+                  <span>Remember files in this browser</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <input id="input-pxo" type="file" accept=".pxo,.PXO,*/*" multiple hidden>
+        <input id="input-sf2" type="file" accept=".sf2,.SF2" hidden>
+        <input id="input-save" type="file" accept=".txt,.bin" hidden>
+      </section>
+
+      <aside class="player-panel" aria-label="Player controls and status">
+        <div class="panel-card">
+          <h2>Session</h2>
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+            Waiting for MusicWorld.pxo (compressed or uncompressed PXO4).
+          </div>
+
+          <div class="file-slots">
+            <div class="file-slot">
+              <div>
+                <strong>Game binary (.pxo)</strong>
+                <span id="slot-pxo-name">Not loaded</span>
+              </div>
+              <button id="btn-swap-pxo" class="btn btn-ghost" type="button">Select</button>
+            </div>
+            <div class="file-slot">
+              <div>
+                <strong>MIDI SoundFont (.sf2)</strong>
+                <span id="slot-sf2-name">Optional · WAV SFX still play</span>
+              </div>
+              <button id="btn-swap-sf2" class="btn btn-ghost" type="button">Select</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Controls</h2>
+          <div class="control-grid">
+            <button id="btn-pause" class="btn btn-ghost" type="button" disabled>Pause</button>
+            <button id="btn-scale" class="btn btn-ghost tabular" type="button">Scale: 1.5×</button>
+            <button id="btn-unlock" class="btn btn-ghost" type="button" disabled>Unlock All</button>
+            <button id="btn-forget-cache" class="btn btn-ghost" type="button" disabled>Clear Cache</button>
+          </div>
+
+          <div class="vol-row tabular">
+            <span>Volume</span>
+            <div class="vol-controls">
+              <button id="btn-vol-down" type="button" aria-label="Decrease volume" disabled>−</button>
+              <span id="vol-readout">5 / 7</span>
+              <button id="btn-vol-up" type="button" aria-label="Increase volume" disabled>+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Save data (MusicWorld.txt)</h2>
+          <div class="save-actions">
+            <button id="btn-export-save" class="btn btn-ghost" type="button" disabled>Export</button>
+            <button id="btn-import-save" class="btn btn-ghost" type="button" disabled>Import</button>
+            <button id="btn-reset-save" class="btn btn-ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Keyboard shortcuts</h2>
+          <dl class="kbd-list">
+            <div class="kbd-row">
+              <dt><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd></dt>
+              <dd>DJ Mode lanes</dd>
+            </div>
+            <div class="kbd-row">
+              <dt><kbd>P</kbd> / <kbd>Space</kbd></dt>
+              <dd>Pause / resume</dd>
+            </div>
+            <div class="kbd-row">
+              <dt><kbd>−</kbd> / <kbd>+</kbd></dt>
+              <dd>Volume down / up</dd>
+            </div>
+            <div class="kbd-row">
+              <dt><kbd>1</kbd>–<kbd>3</kbd></dt>
+              <dd>Viewport scale</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Runs 100% locally via WebAssembly. Your PXO, SoundFont, and save files never leave your browser.</p>
+      <div class="footer-links">
+        <a href="../">Back to Overview</a>
+        <a href="https://github.com/musicworld-rs/core/issues" rel="noopener noreferrer">Report an issue</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build mw-web WASM & Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Clean-Room Asset Guard
+        run: |
+          BAD_FILES=$(git ls-files | grep -iE '\.(pxo|sf2|flac|mp3|wav|mid|midi|so|apk|aab|jks|keystore)$|MusicWorld\.txt$' || true)
+          if [ -n "$BAD_FILES" ]; then
+            echo "::error::Forbidden asset or binary committed to repository:"
+            echo "$BAD_FILES"
+            exit 1
+          fi
+
+      - name: Checkout musicworld-rs/core
+        uses: actions/checkout@v4
+        with:
+          repository: musicworld-rs/core
+          ref: main
+          path: _core
+
+      - name: Setup Rust wasm32 toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: _core
+
+      - name: Install wasm-bindgen-cli 0.2.100
+        run: cargo install --locked wasm-bindgen-cli --version 0.2.100
+
+      - name: Build mw-web WebAssembly bundle
+        working-directory: _core
+        run: |
+          cargo build --release -p mw-web --target wasm32-unknown-unknown
+          mkdir -p ../play/pkg
+          wasm-bindgen --target web --out-dir ../play/pkg target/wasm32-unknown-unknown/release/mw_web.wasm
+
+      - name: Assemble static site artifact
+        run: |
+          mkdir -p _site
+          cp -r index.html 404.html assets styles scripts play _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
