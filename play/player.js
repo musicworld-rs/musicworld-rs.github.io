@@ -1,4 +1,4 @@
-import init, { MusicWorldWeb } from "./pkg/mw_web.js";
+import init, { MusicWorldWeb, import_firmware } from "./pkg/mw_web.js";
 
 const SAVE_KEY = "musicworld_rs_save";
 const DB_NAME = "musicworld_rs_cache";
@@ -243,14 +243,36 @@ function loop(now) {
   rafId = requestAnimationFrame(loop);
 }
 
+/* Infineon FLS container (MPEH.fls, CUST .dfat): starts with 0x000003E8. */
+function isFirmwareFile(name, bytes) {
+  const lower = name.toLowerCase();
+  return lower.endsWith(".fls") || lower.endsWith(".dfat") ||
+    (bytes.length >= 4 && bytes[0] === 0xe8 && bytes[1] === 0x03 && bytes[2] === 0 && bytes[3] === 0);
+}
+
+function showFirmwareReport(text) {
+  $("firmware-report").textContent = text;
+  $("firmware-report-box").hidden = false;
+}
+
+$("btn-copy-report").addEventListener("click", () => {
+  navigator.clipboard.writeText($("firmware-report").textContent).then(
+    () => setStatus("Report copied. Paste it into a GitHub issue.", "ok"),
+    () => setStatus("Could not copy; select the report text instead.", "error"),
+  );
+});
+
 async function ingestFiles(fileList) {
   let gotPxo = false;
   let gotSf2 = false;
+  const firmware = [];
 
   for (const file of fileList) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const lower = file.name.toLowerCase();
-    if (lower.endsWith(".sf2")) {
+    if (isFirmwareFile(file.name, bytes)) {
+      firmware.push(bytes);
+    } else if (lower.endsWith(".sf2")) {
       currentSf2 = bytes;
       currentSf2Name = `${file.name} (${formatBytes(bytes.length)})`;
       slotSf2Name.textContent = currentSf2Name;
@@ -269,12 +291,45 @@ async function ingestFiles(fileList) {
     }
   }
 
+  if (firmware.length > 0) {
+    setStatus("Reading firmware…");
+    await new Promise((r) => setTimeout(r, 0));
+    if (!wasmReady) {
+      await init();
+      wasmReady = true;
+    }
+    let result;
+    try {
+      result = import_firmware(firmware);
+    } catch (err) {
+      console.error(err);
+      setStatus(`Firmware import failed: ${err}`, "error");
+      return;
+    }
+    showFirmwareReport(result.report);
+    if (result.ready) {
+      const bytes = result.pxo();
+      currentPxo = bytes;
+      currentPxoName = `MusicWorld.pxo from firmware (${formatBytes(bytes.length)})`;
+      slotPxoName.textContent = currentPxoName;
+      gotPxo = true;
+      if (chkRemember.checked) {
+        await cachePut("pxo", { name: "MusicWorld.pxo (from firmware)", bytes });
+      }
+    } else {
+      result.free();
+      setStatus("The game could not be extracted from that firmware. See the report below.", "error");
+      return;
+    }
+    result.free();
+  }
+
   if (gotPxo || (gotSf2 && currentPxo)) {
     await startEngine();
   } else if (gotSf2) {
     setStatus("SoundFont ready — now choose your MusicWorld.pxo file.");
   } else {
-    setStatus("No .pxo or .sf2 file detected in that selection.", "error");
+    setStatus("No .pxo, .sf2 or firmware file detected in that selection.", "error");
   }
 }
 

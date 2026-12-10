@@ -953,6 +953,30 @@ kbd,
   color: var(--danger);
 }
 
+.firmware-report {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.firmware-report summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.firmware-report pre {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.78rem;
+  max-height: 260px;
+  overflow: auto;
+}
+
 .file-slots {
   margin-top: 12px;
   display: grid;

@@ -37,7 +37,7 @@
               <div class="drop-box">
                 <img class="drop-logo" src="../assets/logo.png" alt="" width="68" height="68">
                 <h1>Load your game files</h1>
-                <p>Drop <code>MusicWorld.pxo</code> (and an optional <code>.sf2</code> SoundFont) here. Files stay on your device.</p>
+                <p>Drop <code>MusicWorld.pxo</code> (and an optional <code>.sf2</code> SoundFont) here, or your phone's firmware files (on the GS290: <code>MPEH.fls</code> and the CUST <code>.dfat</code>) to extract the game from them. Files stay on your device.</p>
 
                 <div class="drop-actions">
                   <button id="btn-resume-cached" class="btn btn-primary" type="button" hidden>Resume cached PXO</button>
@@ -54,7 +54,7 @@
           </div>
         </div>
 
-        <input id="input-pxo" type="file" accept=".pxo,.PXO,*/*" multiple hidden>
+        <input id="input-pxo" type="file" accept=".pxo,.PXO,.fls,.dfat,*/*" multiple hidden>
         <input id="input-sf2" type="file" accept=".sf2,.SF2" hidden>
         <input id="input-save" type="file" accept=".txt,.bin" hidden>
       </section>
@@ -65,6 +65,11 @@
           <div id="status-banner" class="status-banner" role="status" aria-live="polite">
             Waiting for MusicWorld.pxo (compressed or uncompressed PXO4).
           </div>
+          <details id="firmware-report-box" class="firmware-report" hidden>
+            <summary>Firmware import report</summary>
+            <pre id="firmware-report"></pre>
+            <button id="btn-copy-report" class="btn btn-ghost" type="button">Copy report for a GitHub issue</button>
+          </details>
 
           <div class="file-slots">
             <div class="file-slot">

@@ -34,7 +34,7 @@
         <div>
           <h1>Music World, preserved in Rust</h1>
           <p class="hero-lead">
-            A clean-room, 1:1 reimplementation of the 2007 Com2uS rhythm game originally bundled on the LG GS290 Cookie Fresh. Supply your own <code>MusicWorld.pxo</code> binary and play directly in your browser, on Android, or on desktop.
+            A clean-room, 1:1 reimplementation of the 2007 Com2uS rhythm game originally bundled on the LG GS290 Cookie Fresh. Bring your own game, either a <code>MusicWorld.pxo</code> or your phone's firmware, and play in your browser, on Android, or on desktop.
           </p>
           <div class="hero-actions">
             <a id="hero-play-btn" class="btn btn-primary" href="play/">
@@ -92,7 +92,7 @@
               </div>
             </div>
             <div class="platform-body">
-              <p>Compiled from <code>mw-web</code> to WebAssembly with WebAudio MIDI synthesis and pixel-crisp canvas rendering. Drop your <code>MusicWorld.pxo</code> locally — nothing is ever uploaded.</p>
+              <p>Compiled from <code>mw-web</code> to WebAssembly with WebAudio MIDI synthesis and pixel-crisp canvas rendering. Drop your <code>MusicWorld.pxo</code>, or your phone's firmware files, and the game is read right in the page. Nothing is ever uploaded.</p>
               <div class="platform-detail">
                 <span>Supports touch, mouse, keyboard DJ lanes, and <code>MusicWorld.txt</code> import/export.</span>
               </div>
@@ -114,7 +114,7 @@
               </div>
             </div>
             <div class="platform-body">
-              <p>Native Jetpack Compose wrapper with a Rust JNI engine, AudioTrack mixer, and full support for <code>arm64-v8a</code>, <code>armeabi-v7a</code>, and <code>x86_64</code>. Requires Android 8.0 (API 26) or newer.</p>
+              <p>Native Jetpack Compose app with a Rust JNI engine. Import your phone's firmware and it extracts the game and renders phone-exact music with the phone's own synth. Supports <code>arm64-v8a</code>, <code>armeabi-v7a</code>, and <code>x86_64</code>; requires Android 8.0 (API 26) or newer.</p>
               <div class="platform-detail">
                 <span class="code-chip" title="SHA-256 checksum">
                   <span>SHA-256:</span>
@@ -140,7 +140,7 @@
               </div>
             </div>
             <div class="platform-body">
-              <p>Native desktop binary from <code>musicworld-rs/core</code> supporting compressed or uncompressed PXO files, optional SoundFont MIDI, and FLAC soundtrack overrides.</p>
+              <p>Native desktop binary from <code>musicworld-rs/core</code> supporting compressed or uncompressed PXO files, firmware import with phone-exact music (<code>--firmware</code>), optional SoundFont MIDI, and FLAC recordings.</p>
               <div class="platform-detail">
                 <span class="code-chip"><code id="desktop-cmd">cargo run --release -p mw-app -- --pxo MusicWorld.pxo</code></span>
                 <button class="copy-btn" type="button" data-copy-target="desktop-cmd">Copy command</button>
@@ -158,20 +158,20 @@
     <section id="how-it-works" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Bring your own PXO</h2>
+          <h2>Bring your own game</h2>
           <p><code>musicworld-rs</code> contains only original Rust source code. All sprites, charts, and audio are decoded at runtime from your own game file.</p>
         </div>
 
         <ol class="steps-grid">
           <li class="step-item">
             <span class="step-num">01</span>
-            <h3>Supply your binary</h3>
-            <p>Provide your legitimately obtained <code>MusicWorld.pxo</code> (paged/compressed or uncompressed <code>PXO4</code>). Both formats are detected and unpacked automatically.</p>
+            <h3>Supply your game</h3>
+            <p>Use your own <code>MusicWorld.pxo</code> (compressed or uncompressed <code>PXO4</code>), or import your phone's firmware and the game is extracted from it. The LG GS290 is supported; other phones that shipped Music World are experimental.</p>
           </li>
           <li class="step-item">
             <span class="step-num">02</span>
-            <h3>Add a SoundFont for MIDI</h3>
-            <p>WAV sound effects work out of the box from the PXO. Optionally pair an <code>.sf2</code> SoundFont (such as the LG GS290 SoundFont) to synthesize the full MIDI soundtrack.</p>
+            <h3>Add music</h3>
+            <p>Sound effects work out of the box. On Android and desktop, firmware import also renders the soundtrack through the phone's own synth, so it sounds exactly like the phone. Otherwise, add an <code>.sf2</code> SoundFont (such as the LG GS290 SoundFont) or hardware recordings.</p>
           </li>
           <li class="step-item">
             <span class="step-num">03</span>
